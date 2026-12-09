@@ -12,12 +12,12 @@ if [ -f "$_pp_dbus_file" ]; then
 fi
 
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] || ! kill -0 "${DBUS_SESSION_BUS_PID:-0}" 2>/dev/null; then
-  if command -v dbus-launch >/dev/null 2>&1; then
-    dbus-launch --sh-syntax | grep -v '^echo' > "$_pp_dbus_file"
+  if command -v dbus-launch >/dev/null 2>&1 && command -v gnome-keyring-daemon >/dev/null 2>&1; then
+    timeout 10 dbus-launch --sh-syntax </dev/null | grep -v '^echo' > "$_pp_dbus_file"
     # shellcheck disable=SC1090
     . "$_pp_dbus_file"
     # Heslo jen odemyká klíčenku uvnitř tohoto kontejneru, není to žádné přihlašovací heslo.
-    printf 'codespace' | gnome-keyring-daemon --replace --unlock --components=secrets >/dev/null 2>&1
+    printf 'codespace' | timeout 10 gnome-keyring-daemon --replace --unlock --components=secrets >/dev/null 2>&1
   fi
 fi
 export DBUS_SESSION_BUS_ADDRESS DBUS_SESSION_BUS_PID

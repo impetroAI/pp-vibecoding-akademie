@@ -18,26 +18,26 @@ zkontroluj() {
   command -v az     >/dev/null && ano "az"             || ne "az chybí"
   command -v pa     >/dev/null && ano "pa (code apps)" || ne "pa chybí"
   command -v claude >/dev/null && ano "claude"         || ne "claude chybí"
-  dotnet --list-sdks 2>/dev/null | grep -q '^10\.' && ano ".NET 10 (canvas apps)" || ne ".NET 10 chybí"
+  timeout 30 dotnet --list-sdks 2>/dev/null | grep -q '^10\.' && ano ".NET 10 (canvas apps)" || ne ".NET 10 chybí"
 
   echo "Přihlášení"
-  pac org who >/dev/null 2>&1 && ano "pac: $(pac org who 2>/dev/null | grep -iE 'Org(anization)? ?(Friendly)? ?Name|Friendly Name' | head -1 | sed 's/.*: *//')" \
+  timeout 30 pac org who </dev/null >/dev/null 2>&1 && ano "pac: $(timeout 30 pac org who </dev/null 2>/dev/null | grep -iE 'Org(anization)? ?(Friendly)? ?Name|Friendly Name' | head -1 | sed 's/.*: *//')" \
                                || ne "pac nepřihlášen (bash scripts/prihlaseni.sh)"
-  if az account show >/dev/null 2>&1; then
-    ano "az: $(az account show --query user.name -o tsv 2>/dev/null)"
+  if timeout 30 az account show </dev/null >/dev/null 2>&1; then
+    ano "az: $(timeout 30 az account show --query user.name -o tsv 2>/dev/null)"
     if [ -n "${PP_ENVIRONMENT_URL:-}" ]; then
-      az account get-access-token --resource "$PP_ENVIRONMENT_URL" --query expiresOn -o tsv >/dev/null 2>&1 \
+      timeout 60 az account get-access-token --resource "$PP_ENVIRONMENT_URL" --query expiresOn -o tsv >/dev/null 2>&1 \
         && ano "az má přístup do Dataverse" || ne "az nemá token pro $PP_ENVIRONMENT_URL"
     fi
-    az account get-access-token --resource https://service.flow.microsoft.com --query expiresOn -o tsv >/dev/null 2>&1 \
+    timeout 60 az account get-access-token --resource https://service.flow.microsoft.com --query expiresOn -o tsv >/dev/null 2>&1 \
       && ano "az má přístup do Power Automate" || ne "az nemá token pro Power Automate"
   else
     ne "az nepřihlášen"
   fi
-  pa auth status 2>/dev/null | grep -qi '@' && ano "pa přihlášen" || ne "pa nepřihlášen (code apps)"
+  timeout 30 pa auth status </dev/null 2>/dev/null | grep -qi '@' && ano "pa přihlášen" || ne "pa nepřihlášen (code apps)"
 
   echo "Pluginy Claude Code"
-  local seznam; seznam=$(claude plugin list 2>/dev/null)
+  local seznam; seznam=$(timeout 60 claude plugin list </dev/null 2>/dev/null)
   for p in power-automate code-apps-preview model-apps canvas-apps power-pages dataverse; do
     echo "$seznam" | grep -q "$p@power-platform-skills" && ano "$p" || ne "$p chybí"
   done
