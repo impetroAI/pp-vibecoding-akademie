@@ -1,14 +1,14 @@
 {
   "name": "Power Platform vibecoding (Claude Code)",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-
   "hostRequirements": {
     "cpus": 2,
     "memory": "8gb"
   },
-
   "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    },
     "ghcr.io/devcontainers/features/dotnet:2": {
       "version": "10.0",
       "additionalVersions": "8.0"
@@ -19,12 +19,15 @@
       "webPort": "6080"
     }
   },
-
-  "forwardPorts": [6080],
+  "forwardPorts": [
+    6080
+  ],
   "portsAttributes": {
-    "6080": { "label": "Virtuální plocha (prohlížeč pro přihlášení)", "onAutoForward": "silent" }
+    "6080": {
+      "label": "Virtuální plocha (prohlížeč pro přihlášení)",
+      "onAutoForward": "silent"
+    }
   },
-
   "containerEnv": {
     "DISPLAY": ":1",
     "DOTNET_ROLL_FORWARD": "Major",
@@ -33,15 +36,12 @@
   "remoteEnv": {
     "PATH": "${containerEnv:PATH}:/home/vscode/.dotnet/tools"
   },
-
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "postAttachCommand": "bash scripts/kontrola.sh --kratce",
-
   "customizations": {
     "vscode": {
       "extensions": [
-        "anthropic.claude-code",
-        "microsoft-IsvExpTools.powerplatform-vscode"
+        "anthropic.claude-code"
       ],
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash",
@@ -49,7 +49,9 @@
       }
     },
     "codespaces": {
-      "openFiles": ["README.md"]
+      "openFiles": [
+        "README.md"
+      ]
     }
   }
 }
