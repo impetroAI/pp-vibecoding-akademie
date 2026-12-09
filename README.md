@@ -31,14 +31,15 @@ bash scripts/prihlaseni.sh
   - celé přihlášení projdi v jednom tahu bez tlačítka Zpět (jinak chyba AADSTS90100 – pak jen zadej kód znovu).
 - Na konci uvidíš kontrolu. Všechno má mít ✓.
 
-## 3. Spusť agenta
+## 3. Otevři chat s agentem
 
-```bash
-claude
-```
+- Vpravo nahoře nad otevřeným souborem klikni na oranžovou ikonu **✳** (Claude Code). Otevře se chatovací okno.
+  - Případně: levá lišta → ikona **✳** → **New session**.
+- Při prvním otevření se přihlas ke svému účtu Claude (odkaz → Authorize → kód zpět do okna).
+- Začni zahřívacím testem z `prompty/00-zahrivaci-test.md`: zkopíruj text do chatu a odešli.
+- Když agent požádá o povolení spustit příkaz (`pac`, `az`, `pa`), potvrď ho.
 
-- Při prvním spuštění se přihlas ke svému účtu Claude (odkaz + kód).
-- Začni zahřívacím testem z `prompty/00-zahrivaci-test.md`.
+> Agent funguje stejně i v terminálu (příkaz `claude`). Chatovací okno je pro práci pohodlnější.
 
 ## 4. Pracuj s agentem
 
