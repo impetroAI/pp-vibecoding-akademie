@@ -21,8 +21,8 @@ zkontroluj() {
   timeout 30 dotnet --list-sdks 2>/dev/null | grep -q '^10\.' && ano ".NET 10 (canvas apps)" || ne ".NET 10 chybí"
 
   echo "Přihlášení"
-  timeout 30 pac org who </dev/null >/dev/null 2>&1 && ano "pac: $(timeout 30 pac org who </dev/null 2>/dev/null | grep -iE 'Org(anization)? ?(Friendly)? ?Name|Friendly Name' | head -1 | sed 's/.*: *//')" \
-                               || ne "pac nepřihlášen (bash scripts/prihlaseni.sh)"
+  _pac_ucet=$(timeout 30 pac auth list </dev/null 2>/dev/null | grep -F '*' | grep -oE '[^ ]+@[^ ]+' | head -1)
+  [ -n "$_pac_ucet" ] && ano "pac: $_pac_ucet" || ne "pac nepřihlášen (bash scripts/prihlaseni.sh)"
   if timeout 30 az account show </dev/null >/dev/null 2>&1; then
     ano "az: $(timeout 30 az account show --query user.name -o tsv 2>/dev/null)"
     if [ -n "${PP_ENVIRONMENT_URL:-}" ]; then
