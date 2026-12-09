@@ -23,7 +23,9 @@ V terminálu spusť:
 bash scripts/prihlaseni.sh
 ```
 
-- Skript se třikrát zeptá na přihlášení. Pokaždé:
+- Skript se zeptá na e-mail tvého demo účtu (dostaneš od lektora).
+- Svoje prostředí **Training<číslo>** si najde sám podle čísla v účtu. Když jich vidí víc, nabídne výběr.
+- Pak se třikrát zastaví s kódem k přihlášení. Pokaždé:
   - klikni na odkaz,
   - zadej kód,
   - zvol **Použít jiný účet** a zadej účet z demo prostředí (např. `facilitator@…onmicrosoft.com`), ne firemní,

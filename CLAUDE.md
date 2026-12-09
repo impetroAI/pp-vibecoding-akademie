@@ -11,7 +11,7 @@ Pracuješ s účastníkem AI Akademie v GitHub Codespaces. Účastník je z byzn
 
 ## Prostředí
 
-- Adresa a ID prostředí jsou v `prostredi.env`. Pracuj jen v tomto prostředí.
+- Každý účastník má vlastní prostředí **Training<číslo>** podle svého demo účtu. Adresa, název a ID jsou v `prostredi.env`. Pracuj jen v tomto prostředí, nikdy ne v Contoso (default).
 - Nástroje v terminálu: `pac` = Power Platform CLI, `az` = Azure CLI, `pa` = Power Apps CLI pro code apps (ne Power Automate).
 - `pac org who` může trvat i minutu. Na stav přihlášení stačí rychlé `pac auth list`.
 - Přihlášení:
@@ -24,7 +24,7 @@ Pracuješ s účastníkem AI Akademie v GitHub Codespaces. Účastník je z byzn
 
 ## Konvence z Akademie (stejné jako v Modulu 2)
 
-- Všichni pracují v jednom prostředí. Vše, co vytvoříš, nese iniciály účastníka. Na začátku se na ně zeptej.
+- Vše, co vytvoříš, nese iniciály účastníka (kvůli přehledu při prezentaci a sdílení). Na začátku se na ně zeptej.
   - Solution: `[iniciály] - [název]`, prefix vydavatele `ai[iniciály]`, malými písmeny bez diakritiky
   - Flow: `[iniciály] [číslo] [název]`
   - SharePoint listy a Dataverse tabulky: `[iniciály] - [název]`

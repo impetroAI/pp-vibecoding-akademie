@@ -65,3 +65,4 @@ Cíl: ověřit celou cestu účastníka v demo prostředí STRABAG před Modulem
 - Zahřívací test (prompt 00) prošel: agent vidí účet, prostředí, 6 pluginů i solutions, mluví česky a ptá se na iniciály.
 - Chatovací okno rozšíření Claude Code ve VS Code funguje: vidí všechny pluginy a skills a sdílí přihlášení s terminálem. Účastníci budou pracovat v něm.
 - Vestavěný chat VS Code (Copilot, „Download the Claude Agent“) je skrytý, potřeboval by licenci GitHub Copilot.
+- Účastníci mají vlastní prostředí Training<číslo>. Skript ho vybere podle čísla v demo účtu (user5@ → Training5), jinak nabídne výběr. Ověřit na skutečném účtu účastníka.

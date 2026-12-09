@@ -2,7 +2,9 @@
 # Přihlášení do Power Platform. Všechna přihlášení jdou přes "device code":
 # skript ukáže odkaz a kód, ty je zadáš v prohlížeči a přihlásíš se účtem z demo prostředí.
 #
-# Adresu prostředí lze předvyplnit v souboru prostredi.env (PP_ENVIRONMENT_URL, PP_TENANT_ID).
+# Prostředí se vybere samo: Training<číslo> podle čísla v demo účtu (např. user5@ → Training5),
+# případně jediné Training prostředí, ke kterému má účet přístup. Jinak skript nabídne výběr.
+# Vynutit konkrétní prostředí jde v prostredi.env (PP_ENVIRONMENT_URL).
 
 set -u
 cd "$(dirname "$0")/.." || exit 1
@@ -17,15 +19,6 @@ case "$PP_ENVIRONMENT_URL" in *org00000000*) PP_ENVIRONMENT_URL="" ;; esac
 PP_TENANT_ID="${PP_TENANT_ID:-}"
 
 nadpis() { echo; echo "━━━ $1 ━━━"; }
-
-nadpis "Prostředí Power Platform"
-if [ -z "$PP_ENVIRONMENT_URL" ]; then
-  echo "Zadej adresu prostředí (najdeš ji v Power Platform admin centru nebo v Power Apps"
-  echo "→ ozubené kolo → Podrobnosti relace → Instance url), např. https://org1234.crm4.dynamics.com"
-  read -r -p "Adresa prostředí: " PP_ENVIRONMENT_URL
-fi
-PP_ENVIRONMENT_URL="${PP_ENVIRONMENT_URL%/}"
-echo "Použiju: $PP_ENVIRONMENT_URL"
 
 PP_ACCOUNT="${PP_ACCOUNT:-}"
 if [ -z "$PP_ACCOUNT" ]; then
@@ -49,7 +42,38 @@ nadpis "1/3 Power Platform CLI (pac)"
 echo "Otevři odkaz, zadej kód a přihlas se účtem $PP_ACCOUNT."
 echo "Tip: použij běžné (ne anonymní) okno v profilu prohlížeče bez firemního účtu."
 pac auth create --deviceCode || { echo "✗ Přihlášení pac selhalo."; exit 1; }
+
+nadpis "Výběr prostředí"
+if [ -z "$PP_ENVIRONMENT_URL" ]; then
+  echo "Hledám tvoje Training prostředí (může trvat až minutu)…"
+  mapfile -t _radky < <(timeout 120 pac env list --filter Training </dev/null 2>/dev/null | grep -E 'https://[^ ]+\.dynamics\.com')
+  _cislo=$(printf '%s' "${PP_ACCOUNT%%@*}" | grep -oE '[0-9]+$')
+  if [ -n "$_cislo" ]; then
+    for _r in "${_radky[@]}"; do
+      if printf '%s' "$_r" | grep -qiE "Training ?0*${_cislo}([^0-9]|$)"; then
+        PP_ENVIRONMENT_URL=$(printf '%s' "$_r" | grep -oE 'https://[^ ]+\.dynamics\.com'); break
+      fi
+    done
+  fi
+  if [ -z "$PP_ENVIRONMENT_URL" ] && [ "${#_radky[@]}" -eq 1 ]; then
+    PP_ENVIRONMENT_URL=$(printf '%s' "${_radky[0]}" | grep -oE 'https://[^ ]+\.dynamics\.com')
+  fi
+  if [ -z "$PP_ENVIRONMENT_URL" ] && [ "${#_radky[@]}" -gt 1 ]; then
+    echo "Našel jsem víc Training prostředí. Vyber svoje:"
+    _i=1; for _r in "${_radky[@]}"; do echo "  $_i) $(printf '%s' "$_r" | tr -s ' ' | cut -c1-110)"; _i=$((_i+1)); done
+    read -r -p "Číslo: " _volba
+    PP_ENVIRONMENT_URL=$(printf '%s' "${_radky[$((_volba-1))]:-}" | grep -oE 'https://[^ ]+\.dynamics\.com')
+  fi
+  if [ -z "$PP_ENVIRONMENT_URL" ]; then
+    echo "Training prostředí jsem nenašel. Zadej adresu prostředí ručně (Power Apps → ozubené kolo →"
+    echo "Podrobnosti relace → Instance url), např. https://org1234.crm4.dynamics.com"
+    read -r -p "Adresa prostředí: " PP_ENVIRONMENT_URL
+  fi
+fi
+PP_ENVIRONMENT_URL="${PP_ENVIRONMENT_URL%/}"
 pac env select --environment "$PP_ENVIRONMENT_URL" || { echo "✗ Prostředí $PP_ENVIRONMENT_URL se nepodařilo vybrat. Patří k účtu $PP_ACCOUNT?"; exit 1; }
+PP_ENVIRONMENT_NAME=$(timeout 60 pac org who </dev/null 2>/dev/null | grep -iE "Friendly Name|Connected to" | head -1 | sed -E 's/.*(:|\.\.\.)[[:space:]]*//')
+echo "✓ Prostředí: ${PP_ENVIRONMENT_NAME:-?} ($PP_ENVIRONMENT_URL)"
 
 ENV_ID=$(timeout 60 pac org who </dev/null 2>/dev/null | grep -iE "Environment ?ID" | head -1 | sed -E 's/.*:[[:space:]]*//' | tr -d '[:space:]')
 if [ -z "$PP_TENANT_ID" ]; then
@@ -71,6 +95,7 @@ pa auth login --device-code --account "$PP_ACCOUNT" "${ENV_ARG[@]}" || echo "⚠
 # Uložit pro další spuštění a pro agenta
 cat > prostredi.env <<EOF
 PP_ENVIRONMENT_URL="$PP_ENVIRONMENT_URL"
+PP_ENVIRONMENT_NAME="${PP_ENVIRONMENT_NAME:-}"
 PP_ENVIRONMENT_ID="${ENV_ID:-}"
 PP_TENANT_ID="${PP_TENANT_ID:-}"
 PP_ACCOUNT="$PP_ACCOUNT"
