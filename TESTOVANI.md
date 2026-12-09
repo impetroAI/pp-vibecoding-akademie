@@ -62,3 +62,4 @@ Cíl: ověřit celou cestu účastníka v demo prostředí STRABAG před Modulem
 - Klíčenka v kontejneru se ptala na heslo v neviditelném okně a zamrazila `pac` → opraveno (`scripts/keyring.sh`).
 - `az login` se nově ptá na výběr předplatného → vypnuto ve skriptu.
 - Prostředí `orgdffe9e47` je výchozí (Contoso (default)), ID má tvar `Default-<tenant>`.
+- Zahřívací test (prompt 00) prošel: agent vidí účet, prostředí, 6 pluginů i solutions, mluví česky a ptá se na iniciály.

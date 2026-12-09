@@ -12,6 +12,8 @@ Pracuješ s účastníkem AI Akademie v GitHub Codespaces. Účastník je z byzn
 ## Prostředí
 
 - Adresa a ID prostředí jsou v `prostredi.env`. Pracuj jen v tomto prostředí.
+- Nástroje v terminálu: `pac` = Power Platform CLI, `az` = Azure CLI, `pa` = Power Apps CLI pro code apps (ne Power Automate).
+- `pac org who` může trvat i minutu. Na stav přihlášení stačí rychlé `pac auth list`.
 - Přihlášení:
   - Pokud `pac`, `az` nebo `pa` nejsou přihlášené, nespouštěj přihlášení sám. Požádej účastníka, ať v terminálu spustí `bash scripts/prihlaseni.sh`.
   - Pro přihlášení vždy device code (`pac auth create --deviceCode`, `az login --use-device-code --allow-no-subscriptions`, `pa auth login --device-code`). Běžíme v kontejneru bez prohlížeče.
