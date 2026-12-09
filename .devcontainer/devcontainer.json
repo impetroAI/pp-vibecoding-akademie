@@ -45,7 +45,9 @@
       ],
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash",
-        "workbench.startupEditor": "readme"
+        "workbench.startupEditor": "readme",
+        "chat.disableAIFeatures": true,
+        "workbench.secondarySideBar.defaultVisibility": "hidden"
       }
     },
     "codespaces": {
