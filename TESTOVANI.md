@@ -54,3 +54,11 @@ Cíl: ověřit celou cestu účastníka v demo prostředí STRABAG před Modulem
   - Ověřeno v cloudovém sandboxu pro `pa`. U `pac` a canvas MCP to ověř.
   - Typická chyba: `GnomeKeyringError`.
 - **Canvas apps** vyžadují .NET 10 (je v kontejneru) a otevřenou záložku Studia se zapnutým coauthoringem.
+
+## Zjištění z testu 9. 12. 2026
+
+- Demo tenant M365x49707661: platný účet je `facilitator@…`, účet `LabAdmin1@…` v tenantu neexistuje (zbytek starého přihlášení v prohlížeči).
+- Device code funguje. Přihlásit se jde v běžném prohlížeči, kde jde vložit heslo ze správce hesel.
+- Klíčenka v kontejneru se ptala na heslo v neviditelném okně a zamrazila `pac` → opraveno (`scripts/keyring.sh`).
+- `az login` se nově ptá na výběr předplatného → vypnuto ve skriptu.
+- Prostředí `orgdffe9e47` je výchozí (Contoso (default)), ID má tvar `Default-<tenant>`.

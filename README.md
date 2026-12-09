@@ -26,7 +26,9 @@ bash scripts/prihlaseni.sh
 - Skript se třikrát zeptá na přihlášení. Pokaždé:
   - klikni na odkaz,
   - zadej kód,
-  - přihlas se **účtem z demo prostředí**, ne firemním.
+  - zvol **Použít jiný účet** a zadej účet z demo prostředí (např. `facilitator@…onmicrosoft.com`), ne firemní,
+  - když se Microsoft zeptá na typ účtu, vyber **Pracovní nebo školní účet**,
+  - celé přihlášení projdi v jednom tahu bez tlačítka Zpět (jinak chyba AADSTS90100 – pak jen zadej kód znovu).
 - Na konci uvidíš kontrolu. Všechno má mít ✓.
 
 ## 3. Spusť agenta

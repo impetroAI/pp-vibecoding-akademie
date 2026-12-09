@@ -51,15 +51,16 @@ echo "Tip: použij běžné (ne anonymní) okno v profilu prohlížeče bez fire
 pac auth create --deviceCode || { echo "✗ Přihlášení pac selhalo."; exit 1; }
 pac env select --environment "$PP_ENVIRONMENT_URL" || { echo "✗ Prostředí $PP_ENVIRONMENT_URL se nepodařilo vybrat. Patří k účtu $PP_ACCOUNT?"; exit 1; }
 
-ENV_ID=$(pac org who 2>/dev/null | grep -iE "Environment ?ID" | head -1 | grep -oE "[0-9a-f]{8}-[0-9a-f-]{27}")
+ENV_ID=$(timeout 60 pac org who </dev/null 2>/dev/null | grep -iE "Environment ?ID" | head -1 | sed -E 's/.*:[[:space:]]*//' | tr -d '[:space:]')
 if [ -z "$PP_TENANT_ID" ]; then
-  PP_TENANT_ID=$(pac org who 2>/dev/null | grep -iE "Tenant ?ID" | head -1 | grep -oE "[0-9a-f]{8}-[0-9a-f-]{27}")
+  PP_TENANT_ID=$(timeout 60 pac org who </dev/null 2>/dev/null | grep -iE "Tenant ?ID" | head -1 | grep -oE "[0-9a-f]{8}-[0-9a-f-]{27}")
 fi
 echo "Environment ID: ${ENV_ID:-nezjištěno}   Tenant ID: ${PP_TENANT_ID:-nezjištěno}"
 
 nadpis "2/3 Azure CLI (az)"
 echo "Pluginy přes az čtou Dataverse a Power Automate. Předplatné Azure není potřeba."
 TENANT_ARG=(--tenant "${PP_TENANT_ID:-$PP_TENANT}")
+az config set core.login_experience_v2=off --only-show-errors >/dev/null 2>&1
 az login --use-device-code --allow-no-subscriptions "${TENANT_ARG[@]}" --output none || { echo "✗ Přihlášení az selhalo."; exit 1; }
 
 nadpis "3/3 Power Apps CLI pro code apps (pa)"
