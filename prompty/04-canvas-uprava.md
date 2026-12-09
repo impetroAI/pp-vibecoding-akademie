@@ -1,9 +1,16 @@
 # 04 – Canvas app: úprava existující aplikace
 
 **Předpoklad (ručně v prohlížeči):**
-1. V make.powerapps.com vytvoř prázdnou canvas aplikaci `[iniciály] Zadost o techniku` a ulož ji.
-2. Nastavení → Aktualizace → zapni **Coauthoring**.
-3. Nech záložku s aplikací otevřenou a zkopíruj adresu z adresního řádku.
+1. V make.powerapps.com vyber vpravo nahoře svoje prostředí **Training<číslo>**.
+2. Vytvoř prázdnou canvas aplikaci `[iniciály] Zadost o techniku` (ideálně v solution: Solutions → tvoje solution → New → App → Canvas app).
+3. Aplikaci hned **ulož** (Ctrl+S). Bez uložení se coauthoring nedá zapnout.
+4. Zapni **Coauthoring** (bez něj se agent k aplikaci nepřipojí):
+   - Ve Studiu nahoře **Settings** (Nastavení, ozubené kolo).
+   - **Updates** (Aktualizace) → záložka **New** (Nové).
+   - Do vyhledávání v nastavení napiš **coauthor**.
+   - Přepni **Coauthoring** na **On** a nastavení zavři.
+   - Když přepínač v záložce New není, zkus záložku **Preview**.
+5. Aplikaci ulož znovu, záložku Studia **nech otevřenou** a zkopíruj adresu z adresního řádku.
 
 ```
 Připoj se k mé canvas aplikaci (adresa: [vlož adresu]) přes device code.

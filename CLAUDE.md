@@ -45,7 +45,8 @@ Pracuješ s účastníkem AI Akademie v GitHub Codespaces. Účastník je z byzn
 - **code-apps-preview:** React aplikace nad Dataverse nebo SharePointem
 - **model-apps:** model-driven aplikace, tabulky, formuláře, pohledy
 - **canvas-apps:** úpravy canvas aplikace otevřené v Power Apps Studiu
-  - Účastník musí aplikaci nejdřív vytvořit a zapnout coauthoring.
+  - Účastník musí aplikaci nejdřív vytvořit, uložit a zapnout coauthoring. Navigace pro účastníka: Studio → Settings → Updates → New → do vyhledávání napsat „coauthor“ → přepnout Coauthoring na On → uložit. Když přepínač v New není, je v záložce Preview. Coauthoring se zapíná pro každou aplikaci zvlášť.
+  - Když připojení hlásí, že session nenašel nebo coauthoring není aktivní, nejdřív s účastníkem zkontroluj tenhle přepínač a že je záložka Studia otevřená.
   - Při připojení použij `auth_flow: "devicecode"`.
   - Server canvas-authoring může v Codespace běžet jen jednou. Když se připojení zasekne na startu, nejspíš běží jiné sezení agenta (terminál nebo jiný chat). Řekni účastníkovi, ať ho ukončí a v chatu dá `/mcp` → canvas-authoring → Reconnect. Procesy jiných sezení sám neukončuj.
 - **power-pages:** weby v Power Pages

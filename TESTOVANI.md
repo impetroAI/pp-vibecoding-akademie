@@ -67,3 +67,4 @@ Cíl: ověřit celou cestu účastníka v demo prostředí STRABAG před Modulem
 - Vestavěný chat VS Code (Copilot, „Download the Claude Agent“) je skrytý, potřeboval by licenci GitHub Copilot.
 - Účastníci mají vlastní prostředí Training<číslo>. Skript ho vybere podle čísla v demo účtu (user5@ → Training5), jinak nabídne výběr. Ověřit na skutečném účtu účastníka.
 - Canvas: server canvas-authoring běží v Codespace jen jednou. Souběžné sezení v terminálu a v chatu → druhé se nepřipojí. Pravidlo pro účastníky: agent jen v chatu.
+- Canvas: hodně času padlo na hledání přepínače Coauthoring. Je v Settings → Updates → New (vyhledat „coauthor“), u starších verzí v Preview. Musí se zapnout pro každou aplikaci zvlášť a aplikace musí být uložená. Postup je v prompty/04, v README a v CLAUDE.md.

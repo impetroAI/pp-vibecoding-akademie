@@ -58,6 +58,7 @@ bash scripts/prihlaseni.sh
 | Vypršelo přihlášení | `bash scripts/prihlaseni.sh` |
 | Agent chce přihlášení v prohlížeči a nic se neotevře | Záložka **Ports** → port **6080** → ikona glóbu. Otevře se virtuální plocha (heslo `vscode`) a přihlášení dokončíš tam. |
 | Flow potřebuje připojení k SharePointu, Outlooku nebo Teams | Založ ho ručně: make.powerautomate.com → Připojení → Nové připojení |
+| Agent se nepřipojí k canvas aplikaci | Ve Studiu: Settings → Updates → New → hledat „coauthor“ → Coauthoring **On** → uložit. Záložku Studia nech otevřenou. |
 | Agent píše, že něco nejde kvůli licenci | Řekni to lektorovi. Demo prostředí nemusí mít všechny funkce. |
 
 ## Úspora nákladů
