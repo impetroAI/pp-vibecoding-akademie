@@ -45,7 +45,7 @@ zkontroluj() {
 
 if [ "${1:-}" = "--kratce" ]; then
   zkontroluj >/dev/null 2>&1
-  if [ $CHYBA -eq 0 ]; then echo "✅ Vše připraveno. Spusť: claude"
+  if [ $CHYBA -eq 0 ]; then echo "✅ Vše připraveno. Otevři chat s agentem (ikona ✳ vpravo nahoře)."
   else echo "ℹ️  Chybí $CHYBA věcí. Nejdřív spusť: bash scripts/prihlaseni.sh  (podrobně: bash scripts/kontrola.sh)"; fi
 else
   zkontroluj

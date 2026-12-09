@@ -105,5 +105,5 @@ nadpis "Kontrola"
 bash scripts/kontrola.sh
 
 echo
-echo "Hotovo. Spusť agenta příkazem:  claude"
-echo "Při prvním spuštění Claude Code tě požádá o přihlášení k účtu Claude (odkaz + kód)."
+echo "Hotovo. Otevři chat s agentem: oranžová ikona ✳ vpravo nahoře nad souborem."
+echo "Při prvním otevření tě Claude Code požádá o přihlášení k účtu Claude."

@@ -66,3 +66,4 @@ Cíl: ověřit celou cestu účastníka v demo prostředí STRABAG před Modulem
 - Chatovací okno rozšíření Claude Code ve VS Code funguje: vidí všechny pluginy a skills a sdílí přihlášení s terminálem. Účastníci budou pracovat v něm.
 - Vestavěný chat VS Code (Copilot, „Download the Claude Agent“) je skrytý, potřeboval by licenci GitHub Copilot.
 - Účastníci mají vlastní prostředí Training<číslo>. Skript ho vybere podle čísla v demo účtu (user5@ → Training5), jinak nabídne výběr. Ověřit na skutečném účtu účastníka.
+- Canvas: server canvas-authoring běží v Codespace jen jednou. Souběžné sezení v terminálu a v chatu → druhé se nepřipojí. Pravidlo pro účastníky: agent jen v chatu.

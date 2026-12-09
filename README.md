@@ -41,7 +41,9 @@ bash scripts/prihlaseni.sh
 - Začni zahřívacím testem z `prompty/00-zahrivaci-test.md`: zkopíruj text do chatu a odešli.
 - Když agent požádá o povolení spustit příkaz (`pac`, `az`, `pa`), potvrď ho.
 
-> Agent funguje stejně i v terminálu (příkaz `claude`). Chatovací okno je pro práci pohodlnější.
+> **Agenta měj spuštěného jen jednou.** Pracuj jen v chatovacím okně a v terminálu `claude` nespouštěj.
+> Nástroj pro canvas aplikace může v Codespace běžet jen jednou. Druhá instance (terminál nebo druhý chat) se k aplikaci nepřipojí.
+> Když se canvas nepřipojuje: zavři ostatní sezení agenta (v terminálu 2× Ctrl+C), pak v chatu napiš `/mcp` → **canvas-authoring** → **Reconnect**.
 
 ## 4. Pracuj s agentem
 

@@ -47,5 +47,6 @@ Pracuješ s účastníkem AI Akademie v GitHub Codespaces. Účastník je z byzn
 - **canvas-apps:** úpravy canvas aplikace otevřené v Power Apps Studiu
   - Účastník musí aplikaci nejdřív vytvořit a zapnout coauthoring.
   - Při připojení použij `auth_flow: "devicecode"`.
+  - Server canvas-authoring může v Codespace běžet jen jednou. Když se připojení zasekne na startu, nejspíš běží jiné sezení agenta (terminál nebo jiný chat). Řekni účastníkovi, ať ho ukončí a v chatu dá `/mcp` → canvas-authoring → Reconnect. Procesy jiných sezení sám neukončuj.
 - **power-pages:** weby v Power Pages
 - **dataverse:** tabulky, data, solution
