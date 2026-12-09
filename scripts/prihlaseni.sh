@@ -27,6 +27,12 @@ fi
 PP_ENVIRONMENT_URL="${PP_ENVIRONMENT_URL%/}"
 echo "Použiju: $PP_ENVIRONMENT_URL"
 
+nadpis "Odhlášení starých účtů"
+echo "Aby agent nepracoval pod jiným účtem (třeba firemním), smažu dřívější přihlášení."
+pac auth clear >/dev/null 2>&1 && echo "  ✓ pac: staré profily smazány"
+az logout >/dev/null 2>&1; az account clear >/dev/null 2>&1 && echo "  ✓ az: odhlášeno"
+pa auth logout >/dev/null 2>&1 && echo "  ✓ pa: odhlášeno"
+
 nadpis "1/3 Power Platform CLI (pac)"
 echo "Otevři odkaz, zadej kód a přihlas se účtem z demo prostředí."
 pac auth create --deviceCode --environment "$PP_ENVIRONMENT_URL" || { echo "✗ Přihlášení pac selhalo."; exit 1; }
