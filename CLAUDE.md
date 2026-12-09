@@ -36,7 +36,7 @@ Pracuješ s účastníkem AI Akademie v GitHub Codespaces. Účastník je z byzn
 
 - Prototyp, ne produkce. Radši menší a funkční než velký a nedotažený.
 - Nemaž nic, co účastník nevytvořil v této session. Před smazáním se vždy zeptej.
-- Neměň nastavení prostředí, zabezpečení, DLP ani role.
+- Neměň nastavení prostředí, zabezpečení, DLP ani role. Skripty `scripts/admin-*.sh` jsou jen pro lektora, nikdy je nespouštěj.
 - Když něco v demo prostředí nejde (licence, chybějící konektor, preview funkce), řekni to rovnou a navrhni jednodušší cestu.
 
 ## Pluginy
