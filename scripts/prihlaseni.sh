@@ -48,7 +48,7 @@ echo "  … pa";   timeout 60 pa auth logout --non-interactive </dev/null >/dev/
 nadpis "1/3 Power Platform CLI (pac)"
 echo "Otevři odkaz, zadej kód a přihlas se účtem $PP_ACCOUNT."
 echo "Tip: použij běžné (ne anonymní) okno v profilu prohlížeče bez firemního účtu."
-pac auth create --deviceCode --username "$PP_ACCOUNT" || { echo "✗ Přihlášení pac selhalo."; exit 1; }
+pac auth create --deviceCode || { echo "✗ Přihlášení pac selhalo."; exit 1; }
 pac env select --environment "$PP_ENVIRONMENT_URL" || { echo "✗ Prostředí $PP_ENVIRONMENT_URL se nepodařilo vybrat. Patří k účtu $PP_ACCOUNT?"; exit 1; }
 
 ENV_ID=$(pac org who 2>/dev/null | grep -iE "Environment ?ID" | head -1 | grep -oE "[0-9a-f]{8}-[0-9a-f-]{27}")
