@@ -40,6 +40,11 @@ krok "Claude Code" \
 krok "Prohlížeč Chrome pro Playwright (model-driven apps, Power Pages)" \
   bash -c 'npx -y playwright install --with-deps chrome'
 
+# Pluginy z jiných rep (např. dataverse) Claude Code klonuje přes SSH. V Codespaces chybí klíč,
+# proto přesměrujeme SSH adresy GitHubu na HTTPS.
+git config --global url."https://github.com/".insteadOf "git@github.com:"
+git config --global --add url."https://github.com/".insteadOf "ssh://git@github.com/"
+
 krok "Marketplace pluginů Power Platform" \
   claude plugin marketplace add microsoft/power-platform-skills
 
