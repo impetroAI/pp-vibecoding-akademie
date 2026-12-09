@@ -1,0 +1,4 @@
+prostredi.env
+node_modules/
+.env
+*.log

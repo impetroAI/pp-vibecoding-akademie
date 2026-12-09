@@ -1,0 +1,59 @@
+# Vibecoding v Power Platform – AI Akademie
+
+Postavíš aplikaci nebo flow v Power Platform tím, že AI agentovi (Claude Code) popíšeš, co chceš. Vše běží v prohlížeči. Do počítače nic neinstaluješ.
+
+## Co potřebuješ
+
+- **GitHub účet** (stačí zdarma)
+- **Účet Claude** s Claude Code (Pro, Max, Team nebo Enterprise)
+- **Účet v demo prostředí Microsoftu** (dá lektor)
+- Prohlížeč Edge nebo Chrome
+
+## 1. Otevři Codespace (5–8 minut při prvním spuštění)
+
+- Na stránce repozitáře klikni na **Code → Codespaces → Create codespace on main**.
+- Počkej, až doběhne instalace. V terminálu dole uvidíš souhrn s ✓.
+- Když něco selže, spusť znovu: `bash .devcontainer/post-create.sh`
+
+## 2. Přihlas se do Power Platform (3 minuty)
+
+V terminálu spusť:
+
+```bash
+bash scripts/prihlaseni.sh
+```
+
+- Skript se třikrát zeptá na přihlášení. Pokaždé:
+  - klikni na odkaz,
+  - zadej kód,
+  - přihlas se **účtem z demo prostředí**, ne firemním.
+- Na konci uvidíš kontrolu. Všechno má mít ✓.
+
+## 3. Spusť agenta
+
+```bash
+claude
+```
+
+- Při prvním spuštění se přihlas ke svému účtu Claude (odkaz + kód).
+- Začni zahřívacím testem z `prompty/00-zahrivaci-test.md`.
+
+## 4. Pracuj s agentem
+
+- Hotová zadání jsou ve složce `prompty/`. Vždy přepiš `[iniciály]`.
+- Agent se řídí pravidly v `CLAUDE.md`: mluví česky, před každou změnou se zeptá a vše pojmenuje tvými iniciálami.
+
+## Když něco nejde
+
+| Problém | Řešení |
+|---|---|
+| Chybí nástroj nebo plugin | `bash scripts/kontrola.sh`, pak `bash .devcontainer/post-create.sh` |
+| Vypršelo přihlášení | `bash scripts/prihlaseni.sh` |
+| Agent chce přihlášení v prohlížeči a nic se neotevře | Záložka **Ports** → port **6080** → ikona glóbu. Otevře se virtuální plocha (heslo `vscode`) a přihlášení dokončíš tam. |
+| Flow potřebuje připojení k SharePointu, Outlooku nebo Teams | Založ ho ručně: make.powerautomate.com → Připojení → Nové připojení |
+| Agent píše, že něco nejde kvůli licenci | Řekni to lektorovi. Demo prostředí nemusí mít všechny funkce. |
+
+## Úspora nákladů
+
+- Po skončení Codespace zastav: **Code → Codespaces → … → Stop codespace**. Neaktivní se zastaví sám po 30 minutách.
+- Osobní GitHub účet má zdarma 120 core-hodin měsíčně, to je 60 hodin práce.

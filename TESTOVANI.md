@@ -1,0 +1,56 @@
+# Testovací protokol (lektor)
+
+Cíl: ověřit celou cestu účastníka v demo prostředí STRABAG před Modulem 3. Počítej s 60–90 minutami. Výsledek zapiš do sloupce Výsledek (✓ / ✗ / poznámka).
+
+## A. Codespace a instalace
+
+| # | Krok | Očekávání | Výsledek |
+|---|---|---|---|
+| A1 | Code → Codespaces → Create codespace | Kontejner se postaví do ~8 min | |
+| A2 | Souhrn post-create v terminálu | Všechny kroky ✓ | |
+| A3 | `bash scripts/kontrola.sh` | Nástroje a pluginy ✓, přihlášení ✗ (zatím) | |
+| A4 | Zaznamenej dobu prvního spuštění | Pro plánování agendy | |
+
+## B. Přihlášení do demo tenantu
+
+| # | Krok | Riziko | Výsledek |
+|---|---|---|---|
+| B1 | `bash scripts/prihlaseni.sh`, krok pac | Conditional Access může device code blokovat | |
+| B2 | Krok az (`--allow-no-subscriptions`) | Totéž | |
+| B3 | Krok pa (code apps) | Totéž | |
+| B4 | Kontrola: az token pro Dataverse a Power Automate | Bez tokenu nefungují pluginy model-apps a power-automate | |
+| B5 | `claude` → přihlášení k účtu Claude | Odkaz + kód, nutné zkopírovat kód zpět do terminálu | |
+
+## C. Pluginy (každý zvlášť)
+
+| # | Prompt | Co ověřit | Výsledek |
+|---|---|---|---|
+| C1 | `prompty/00` | Agent vidí účet, prostředí, pluginy | |
+| C2 | `prompty/01` (flow) | Flow se založí a projde testem. **Ověřit:** jak se agent vypořádá s připojeními (ručně založená vs. přihlášení přes prohlížeč na portu 6080) | |
+| C3 | `prompty/02` (code app) | Lokální náhled přes Ports, nasazení `pa app push`, odkaz funguje | |
+| C4 | `prompty/03` (model-driven) | Aplikace, pohled a formulář v solution | |
+| C5 | `prompty/04` (canvas) | Připojení `auth_flow: devicecode`, změny živě v Studiu | |
+| C6 | Virtuální plocha: Ports → 6080 | Plocha se otevře v prohlížeči. Playwright v ní umí spustit Chrome. | |
+
+## D. Provoz pro skupinu
+
+| # | Otázka | Výsledek |
+|---|---|---|
+| D1 | Spotřeba limitu Claude za test (`/usage` v Claude Code) | |
+| D2 | Spotřeba Codespaces (GitHub → Settings → Billing) | |
+| D3 | Funguje to s více účastníky v jednom prostředí (konflikty názvů, solution)? | |
+| D4 | Kolik účastníků zvládne lektor podporovat současně? | |
+
+## Známá rizika (ověřit)
+
+- **Device code login:** tenant ho může zakázat přes Conditional Access. Pak by fungovalo jen přihlášení přes virtuální plochu (port 6080).
+- **Připojení v Power Automate:** plugin je zakládá přes přihlášení v prohlížeči s návratem na `localhost`.
+  - V Codespaces v prohlížeči se návrat na `localhost` nedostane do kontejneru.
+  - Řešení A: připojení založit ručně na webu.
+  - Řešení B: přihlásit se ve virtuální ploše, kde `localhost` funguje.
+- **Code apps** musí být v prostředí zapnuté a koncoví uživatelé potřebují Power Apps Premium. V demo tenantu by to mělo být.
+- **Ukládání tokenů na Linuxu:** `pa` (a nejspíš i `pac` a canvas MCP) ukládá přihlášení do systémové klíčenky. Kontejner ji normálně nemá.
+  - Řešení je v repu: `scripts/keyring.sh` spouští odemčenou klíčenku v každém terminálu.
+  - Ověřeno v cloudovém sandboxu pro `pa`. U `pac` a canvas MCP to ověř.
+  - Typická chyba: `GnomeKeyringError`.
+- **Canvas apps** vyžadují .NET 10 (je v kontejneru) a otevřenou záložku Studia se zapnutým coauthoringem.

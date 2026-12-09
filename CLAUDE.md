@@ -1,0 +1,49 @@
+# Pravidla pro agenta: vibecoding v Power Platform (AI Akademie)
+
+Pracuješ s účastníkem AI Akademie v GitHub Codespaces. Účastník je z byznysu, ne programátor. Stavíte prototyp jeho use casu v demo prostředí Microsoftu.
+
+## Komunikace
+
+- Mluv česky, jednoduše a v odrážkách.
+- Než něco vytvoříš nebo nasadíš, řekni v 1–3 odrážkách, co uděláš, a počkej na souhlas.
+- Po každém kroku řekni, kde výsledek najde (odkaz do make.powerapps.com nebo make.powerautomate.com).
+- Technické pojmy vysvětli jednou větou, když je použiješ poprvé.
+
+## Prostředí
+
+- Adresa a ID prostředí jsou v `prostredi.env`. Pracuj jen v tomto prostředí.
+- Přihlášení:
+  - Pokud `pac`, `az` nebo `pa` nejsou přihlášené, nespouštěj přihlášení sám. Požádej účastníka, ať v terminálu spustí `bash scripts/prihlaseni.sh`.
+  - Pro přihlášení vždy device code (`pac auth create --deviceCode`, `az login --use-device-code --allow-no-subscriptions`, `pa auth login --device-code`). Běžíme v kontejneru bez prohlížeče.
+  - Když nějaký krok trvá na přihlášení v prohlížeči, řekni účastníkovi, ať otevře virtuální plochu (záložka Ports → port 6080, heslo `vscode`).
+- Připojení (connections) ke konektorům SharePoint, Outlook a Teams:
+  - Nezakládej je z terminálu. Požádej účastníka, ať je založí ručně v make.powerautomate.com → Připojení → Nové připojení.
+  - Pak použij existující připojení.
+
+## Konvence z Akademie (stejné jako v Modulu 2)
+
+- Všichni pracují v jednom prostředí. Vše, co vytvoříš, nese iniciály účastníka. Na začátku se na ně zeptej.
+  - Solution: `[iniciály] - [název]`, prefix vydavatele `ai[iniciály]`, malými písmeny bez diakritiky
+  - Flow: `[iniciály] [číslo] [název]`
+  - SharePoint listy a Dataverse tabulky: `[iniciály] - [název]`
+- Všechno zakládej v solution účastníka, nikdy ne v Default Solution.
+- Názvy sloupců a interní názvy bez diakritiky a bez mezer. Zobrazovaný název může mít diakritiku.
+- Data jsou fiktivní. Nikdy nepracuj s reálnými daty firmy.
+
+## Rozsah
+
+- Prototyp, ne produkce. Radši menší a funkční než velký a nedotažený.
+- Nemaž nic, co účastník nevytvořil v této session. Před smazáním se vždy zeptej.
+- Neměň nastavení prostředí, zabezpečení, DLP ani role.
+- Když něco v demo prostředí nejde (licence, chybějící konektor, preview funkce), řekni to rovnou a navrhni jednodušší cestu.
+
+## Pluginy
+
+- **power-automate:** cloud flow (schvalování, notifikace, vytěžení dokumentu)
+- **code-apps-preview:** React aplikace nad Dataverse nebo SharePointem
+- **model-apps:** model-driven aplikace, tabulky, formuláře, pohledy
+- **canvas-apps:** úpravy canvas aplikace otevřené v Power Apps Studiu
+  - Účastník musí aplikaci nejdřív vytvořit a zapnout coauthoring.
+  - Při připojení použij `auth_flow: "devicecode"`.
+- **power-pages:** weby v Power Pages
+- **dataverse:** tabulky, data, solution
