@@ -27,16 +27,29 @@ fi
 PP_ENVIRONMENT_URL="${PP_ENVIRONMENT_URL%/}"
 echo "Použiju: $PP_ENVIRONMENT_URL"
 
+PP_ACCOUNT="${PP_ACCOUNT:-}"
+if [ -z "$PP_ACCOUNT" ]; then
+  echo
+  echo "Zadej přihlašovací e-mail účtu z demo prostředí (např. LabAdmin1@M365x12345678.OnMicrosoft.com)."
+  read -r -p "E-mail demo účtu: " PP_ACCOUNT
+fi
+PP_TENANT="${PP_ACCOUNT#*@}"
+echo "Tenant: $PP_TENANT"
+
 nadpis "Odhlášení starých účtů"
 echo "Aby agent nepracoval pod jiným účtem (třeba firemním), smažu dřívější přihlášení."
-echo "  … pac";  timeout 60 pac auth clear </dev/null >/dev/null 2>&1; echo "  ✓ pac"
+echo "  … pac";  timeout 60 pac auth clear </dev/null >/dev/null 2>&1
+rm -f "$HOME"/.local/share/Microsoft/PowerAppsCli/tokencache* "$HOME"/.local/share/Microsoft/PowerAppsCli/authprofiles*.json 2>/dev/null
+echo "  ✓ pac"
 echo "  … az (první spuštění může trvat až minutu)"
 timeout 90 az logout </dev/null >/dev/null 2>&1; timeout 60 az account clear </dev/null >/dev/null 2>&1; echo "  ✓ az"
 echo "  … pa";   timeout 60 pa auth logout --non-interactive </dev/null >/dev/null 2>&1; echo "  ✓ pa"
 
 nadpis "1/3 Power Platform CLI (pac)"
-echo "Otevři odkaz, zadej kód a přihlas se účtem z demo prostředí."
-pac auth create --deviceCode --environment "$PP_ENVIRONMENT_URL" || { echo "✗ Přihlášení pac selhalo."; exit 1; }
+echo "Otevři odkaz, zadej kód a přihlas se účtem $PP_ACCOUNT."
+echo "Tip: použij běžné (ne anonymní) okno v profilu prohlížeče bez firemního účtu."
+pac auth create --deviceCode --username "$PP_ACCOUNT" || { echo "✗ Přihlášení pac selhalo."; exit 1; }
+pac env select --environment "$PP_ENVIRONMENT_URL" || { echo "✗ Prostředí $PP_ENVIRONMENT_URL se nepodařilo vybrat. Patří k účtu $PP_ACCOUNT?"; exit 1; }
 
 ENV_ID=$(pac org who 2>/dev/null | grep -iE "Environment ?ID" | head -1 | grep -oE "[0-9a-f]{8}-[0-9a-f-]{27}")
 if [ -z "$PP_TENANT_ID" ]; then
@@ -46,20 +59,20 @@ echo "Environment ID: ${ENV_ID:-nezjištěno}   Tenant ID: ${PP_TENANT_ID:-nezji
 
 nadpis "2/3 Azure CLI (az)"
 echo "Pluginy přes az čtou Dataverse a Power Automate. Předplatné Azure není potřeba."
-TENANT_ARG=()
-[ -n "$PP_TENANT_ID" ] && TENANT_ARG=(--tenant "$PP_TENANT_ID")
+TENANT_ARG=(--tenant "${PP_TENANT_ID:-$PP_TENANT}")
 az login --use-device-code --allow-no-subscriptions "${TENANT_ARG[@]}" --output none || { echo "✗ Přihlášení az selhalo."; exit 1; }
 
 nadpis "3/3 Power Apps CLI pro code apps (pa)"
 ENV_ARG=()
 [ -n "${ENV_ID:-}" ] && ENV_ARG=(--environment-id "$ENV_ID")
-pa auth login --device-code "${ENV_ARG[@]}" || echo "⚠️  pa se nepřihlásil. Code apps zatím nepůjdou, ostatní ano."
+pa auth login --device-code --account "$PP_ACCOUNT" "${ENV_ARG[@]}" || echo "⚠️  pa se nepřihlásil. Code apps zatím nepůjdou, ostatní ano."
 
 # Uložit pro další spuštění a pro agenta
 cat > prostredi.env <<EOF
 PP_ENVIRONMENT_URL="$PP_ENVIRONMENT_URL"
 PP_ENVIRONMENT_ID="${ENV_ID:-}"
 PP_TENANT_ID="${PP_TENANT_ID:-}"
+PP_ACCOUNT="$PP_ACCOUNT"
 EOF
 
 nadpis "Kontrola"
