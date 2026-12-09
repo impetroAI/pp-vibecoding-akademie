@@ -29,9 +29,10 @@ echo "Použiju: $PP_ENVIRONMENT_URL"
 
 nadpis "Odhlášení starých účtů"
 echo "Aby agent nepracoval pod jiným účtem (třeba firemním), smažu dřívější přihlášení."
-pac auth clear >/dev/null 2>&1 && echo "  ✓ pac: staré profily smazány"
-az logout >/dev/null 2>&1; az account clear >/dev/null 2>&1 && echo "  ✓ az: odhlášeno"
-pa auth logout >/dev/null 2>&1 && echo "  ✓ pa: odhlášeno"
+echo "  … pac";  timeout 60 pac auth clear </dev/null >/dev/null 2>&1; echo "  ✓ pac"
+echo "  … az (první spuštění může trvat až minutu)"
+timeout 90 az logout </dev/null >/dev/null 2>&1; timeout 60 az account clear </dev/null >/dev/null 2>&1; echo "  ✓ az"
+echo "  … pa";   timeout 60 pa auth logout --non-interactive </dev/null >/dev/null 2>&1; echo "  ✓ pa"
 
 nadpis "1/3 Power Platform CLI (pac)"
 echo "Otevři odkaz, zadej kód a přihlas se účtem z demo prostředí."
