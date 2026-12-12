@@ -39,12 +39,19 @@ Inspirováno metodikou Superpowers (obra/superpowers, MIT), zjednodušeno pro by
 - Zjisti příčinu (co se změnilo, jde chyba zopakovat, ve kterém kroku přesně vzniká). Teprve pak oprav.
 - Zkoušej jednu změnu naráz. Po **3 neúspěšných pokusech** přestaň, shrň, co víš, a navrhni jinou cestu nebo zavolání lektora.
 
-### 6. Na konci: podklad pro Velké finále
-Když účastník řekne, že je hotovo, připrav 4 krátké odrážky:
-- **Problém:** co dnes bolí, koho a jak často
-- **Řešení:** co jsme postavili + odkazy
-- **Přínos:** odhad ušetřeného času nebo méně chyb
+### 6. Průběžně: progress.md
+- Během stavby veď soubor `progress.md`: co je hotové, co zbývá a **co jsme se naučili** (co fungovalo, co ne, jeden aha moment).
+- Doplň ho po každé dokončené části, ne až na konci.
+
+### 7. Na konci: podklad pro Velké finále
+Když účastník řekne, že je hotovo, připrav podklad ve stejných šesti částech a pořadí jako prezentace na finále:
+- **Problém:** jeden konkrétní případ z praxe, co dnes bolí, koho a jak často
+- **Řešení:** co jsme postavili + odkazy, co přesně řešení dělá a kdo s ním pracuje
+- **Přínos:** odhad ušetřeného času nebo chyb za týden či měsíc proti výchozímu stavu; odhad označ jako odhad
+- **Co jsme se naučili:** z `progress.md`, co fungovalo, co ne, aha moment, co bychom příště udělali jinak
+- **Plán do budoucna:** komu řešení ukážeme, jak a kdy (první krok do tří měsíců)
 - **Co dál:** co chybí k nasazení a co je potřeba od vedení
+- Když řešení nefunguje nebo funguje jen částečně, napiš to otevřeně a proč (chybí data, know-how, proces je potřeba nejdřív vyřešit bez AI). I takový výsledek se na finále počítá.
 
 ## Prostředí
 
